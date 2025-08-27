@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SXYZ RAFF V2 — Keamanan Siber</title>
+  <style>
+    :root{
+      --bg:#000000;
+      --fg:#ffffff;
+      --muted:#c9c9c9;
+      --red:#ff3b3b;
+      --card:#0e0e0e;
+      --border:#ff0000;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:Inter,Segoe UI,Arial,sans-serif}
+    .wrap{max-width:1100px;margin:0 auto;padding:24px}
+    header{
+      display:flex;align-items:center;gap:18px;justify-content:center;flex-wrap:wrap;
+      border:1px solid var(--border);border-radius:18px;background:linear-gradient(180deg,#0a0a0a, #0b0b0b);
+      padding:22px 20px;margin-bottom:28px;box-shadow:0 0 0 1px #000 inset, 0 6px 30px #000;
+    }
+    header img{
+      width:120px;height:auto;filter:drop-shadow(0 6px 20px #000);
+      user-select:none;border-radius:10px;
+    }
+    h1{
+      margin:0;color:var(--red);letter-spacing:2px;font-size:38px;line-height:1.1;text-align:center;
+    }
+    .subtitle{color:var(--muted);text-align:center;margin-top:6px;font-size:14px}
+    .notice{
+      margin:18px 0 26px;padding:12px 14px;border:1px dashed var(--red);border-radius:12px;background:#180000;
+      color:#ffdada;font-size:13px
+    }
+    .grid{display:grid;grid-template-columns:1fr;gap:16px}
+    @media (min-width:860px){.grid{grid-template-columns:1fr 1fr}}
+    details{
+      border:1px solid var(--border);border-radius:16px;background:var(--card);transition:all .25s ease;overflow:hidden;
+    }
+    summary{
+      list-style:none;cursor:pointer;padding:16px 18px;font-weight:700;color:var(--red);position:relative;
+      user-select:none;outline:none;
+    }
+    summary::-webkit-details-marker{display:none}
+    details[open]{box-shadow:0 12px 40px #00000080, 0 0 0 1px #100}
+    .content{padding:0 18px 18px 18px;color:#fff}
+    .content p{margin:10px 0 6px;line-height:1.7}
+    .content ul{margin:8px 0 0 18px;padding:0}
+    .content li{margin:6px 0;line-height:1.6}
+    .tag{display:inline-block;background:#1a1a1a;border:1px solid var(--border);color:#eee;
+      padding:3px 10px;border-radius:999px;font-size:12px;margin-right:8px}
+    footer{margin:32px 0 10px;text-align:center;color:#a3a3a3}
+    .chip-line{padding:0 4px 14px 4px}
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;background:#161616;border:1px solid #2a2a2a;border-radius:6px;padding:1px 6px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <img src="IMG_20250827_164209.jpg">
+      <div>
+        <h1>SXYZ RAFF V2</h1>
+        <div class="subtitle">Ringkasan komprehensif ancaman siber — untuk edukasi & pertahanan.</div>
+      </div>
+    </header>
+    <div class="notice">
+      ⚠️ Edukasi dunia teknologi digital, dan penjelasanya, Fokus ke <span class="kbd">pencegahan</span>, <span class="kbd">deteksi</span>, dan <span class="kbd">respon insiden</span>.
+    </div>
+    <div class="chip-line">
+      <span class="tag">Judul: Edukasi Interaktif </span>
+      <span class="tag">Pembuat: SXYZ RAFF V2</span>
+      <span class="tag">:</span>
+    </div>
+
+    <div class="grid">
+      <!-- RANSOMWARE -->
+      <details>
+        <summary>RANSOMWARE</summary>
+        <div class="content">
+          <p><strong>Definisi:</strong> Malware yang mengenkripsi data lalu meminta tebusan agar kunci pemulihan diberikan.</p>
+          <ul>
+            <li><strong>Cara kerja umum:</strong> Masuk lewat lampiran/email phishing, software bajakan, layanan jarak jauh yang lemah, atau eksploitasi celah yang belum di-patch. Setelah punya pijakan, pelaku menjelajah jaringan, menonaktifkan cadangan lokal, lalu mengenkripsi file dan menampilkan catatan tebusan.</li>
+            <li><strong>Dampak:</strong> Operasional berhenti, kehilangan data, potensi kebocoran (double-extortion), biaya pemulihan tinggi.</li>
+            <li><strong>Tanda-tanda:</strong> File berekstensi aneh, proses enkripsi mendadak, CPU/Disk tinggi, catatan tebusan muncul serentak.</li>
+            <li><strong>Pencegahan:</strong> Cadangan <em>offline</em> & uji restore; patch rutin; EDR/antivirus terkini; MFA untuk akun penting; prinsip least-privilege; segmentasi jaringan; matikan makro default; pelatihan anti-phishing.</li>
+            <li><strong>Respons cepat:</strong> Isolasi mesin/segmen terdampak, simpan artefak untuk forensik, hubungi tim CSIRT/otoritas, lakukan pemulihan dari backup bersih.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- DDOS -->
+      <details>
+        <summary>DDOS ATTACK</summary>
+        <div class="content">
+          <p><strong>Definisi:</strong> Upaya melumpuhkan layanan dengan membanjiri resource dari banyak sumber.</p>
+          <ul>
+            <li><strong>Jenis umum:</strong> <em>Volumetric</em> (banjir bandwidth), <em>Protocol</em> (menyalahgunakan protokol jaringan), <em>Application</em> (membebani endpoint aplikasi/HTTP).</li>
+            <li><strong>Dampak:</strong> Layanan tidak bisa diakses, SLA jebol, kerugian reputasi.</li>
+            <li><strong>Pertahanan:</strong> Gunakan CDN/WAF, rate limiting dan caching, anycast & autoscale, proteksi DDoS dari provider, kapasitas cadangan, playbook failover.</li>
+            <li><strong>Monitoring:</strong> Telemetri trafik real-time, alert anomali, drill penanganan bersama ISP/cloud.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- BACKDOOR -->
+      <details>
+        <summary>BACKDOOR</summary>
+        <div class="content">
+          <p><strong>Definisi:</strong> Mekanisme akses tersembunyi yang melewati autentikasi normal.</p>
+          <ul>
+            <li><strong>Bentuk:</strong> Akun admin tersembunyi, service yang mendengar di port tidak wajar, modul tersisip pada aplikasi/firmware/plug-in, atau jadwal tugas persisten.</li>
+            <li><strong>Risiko:</strong> Pengambilalihan sistem, eksfiltrasi data, penyalahgunaan untuk serangan lanjutan.</li>
+            <li><strong>Deteksi & pemulihan:</strong> Audit akun/privilege, inventory layanan & port, integritas file (hash), reboot ke media bersih dan <em>reimage</em> bila perlu, rotasi semua rahasia (API key, password, sertifikat).</li>
+            <li><strong>Pencegahan:</strong> Zero-trust, hardening baseline, code review/supply-chain security, allow-list aplikasi.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- MALWARE -->
+      <details>
+        <summary>MALWARE</summary>
+        <div class="content">
+          <p><strong>Definisi:</strong> Payung istilah untuk perangkat lunak berbahaya (virus, worm, trojan, ransomware, spyware, adware, rootkit).</p>
+          <ul>
+            <li><strong>Vektor umum:</strong> Phishing, situs/iklan berbahaya, USB tidak terpercaya, software bajakan, exploit kit.</li>
+            <li><strong>Pencegahan:</strong> Kebersihan patch, control perangkat eksternal, pemindaian sebelum eksekusi, sandbox email, DNS filtering, kebijakan least-privilege.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- SPY WARE -->
+      <details>
+        <summary>SPY WARE</summary>
+        <div class="content">
+          <p><strong>Definisi:</strong> Perangkat lunak pengintai yang mengumpulkan data/aktivitas tanpa sepengetahuan pengguna.</p>
+          <ul>
+            <li><strong>Contoh perilaku:</strong> Merekam penekanan tombol, mengambil tangkapan layar, memantau clipboard/riwayat browser, mengirim data ke server kendali.</li>
+            <li><strong>Tanda-tanda:</strong> Aktivitas jaringan tidak wajar, proses tidak dikenal, perizinan aplikasi berlebihan.</li>
+            <li><strong>Mitigasi:</strong> Perizinan ketat di OS/ponsel, pemindaian berkala, matikan install dari sumber tak dikenal, gunakan browser sandbox/isolasi profil.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- TROJAN -->
+      <details>
+        <summary>TROJAN</summary>
+        <div class="content">
+          <p><strong>Definisi:</strong> Malware yang menyamar sebagai software sah untuk menipu pengguna agar menjalankannya.</p>
+          <ul>
+            <li><strong>Modus:</strong> “crack/aktivator”, lampiran berpura-pura dokumen, update palsu.</li>
+            <li><strong>Dampak:</strong> Pintu masuk untuk pencurian data, pemasangan backdoor, atau serangan tambahan.</li>
+            <li><strong>Pencegahan:</strong> Unduh hanya dari vendor resmi, verifikasi tanda tangan digital/hash, nonaktifkan autorun, edukasi pengguna.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- VIRUS -->
+      <details>
+        <summary>VIRUS</summary>
+        <div class="content">
+          <p><strong>Definisi:</strong> Program yang menempel pada file/boot dan menyebar saat file/host dijalankan.</p>
+          <ul>
+            <li><strong>Efek:</strong> Korupsi file, melambatkan sistem, menonaktifkan fitur keamanan.</li>
+            <li><strong>Kontrol:</strong> Antivirus real-time, pemindaian media eksternal, kebijakan makro dokumen, backup berkala.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- WIPER -->
+      <details>
+        <summary>WIPER</summary>
+        <div class="content">
+          <p><strong>Definisi:</strong> Malware yang dirancang untuk menghapus/merusak data secara permanen (bukan untuk meminta tebusan).</p>
+          <ul>
+            <li><strong>Dampak:</strong> Kehilangan data total, pemulihan sulit karena overwrite/penghancuran struktur file.</li>
+            <li><strong>Pertahanan:</strong> Segmentasi & kontrol perubahan, backup offline immutable, pemantauan integritas, playbook pemulihan bencana.</li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- WORM -->
+      <details>
+        <summary>WORM</summary>
+        <div class="content">
+          <p><strong>Definisi:</strong> Malware yang <em>self-propagating</em> (menyebar sendiri) melalui jaringan/media tanpa interaksi pengguna.</p>
+          <ul>
+            <li><strong>Dampak:</strong> Penyebaran cepat lintas perangkat, penumpukan trafik, potensi pemasangan muatan tambahan.</li>
+            <li><strong>Pencegahan:</strong> Patch celah layanan jaringan, segmentasi VLAN, nonaktifkan layanan tak perlu, kontrol sharing & autorun, monitoring lalu lintas lateral.</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+    
+    <footer>©SXYZ RAFF V2</footer>
+    </script>
+    </body>
+    </html>
